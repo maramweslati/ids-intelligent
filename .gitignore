@@ -1,0 +1,10 @@
+﻿*.pkl
+*.joblib
+*.pcap
+*.zip
+*.csv
+lab/logs/
+lab/pcaps/
+lab/shared/
+.ipynb_checkpoints/
+__pycache__/

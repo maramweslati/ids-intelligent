@@ -1,0 +1,11 @@
+﻿jupyterlab
+pandas
+numpy
+scikit-learn
+xgboost
+lightgbm
+matplotlib
+seaborn
+joblib
+pyarrow
+psutil

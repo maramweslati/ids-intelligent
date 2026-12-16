@@ -1,0 +1,52 @@
+name: ids-lab
+
+services:
+  victim:
+    image: vulnerables/web-dvwa
+    container_name: lab_victim
+    networks: [labnet]
+    ports:
+      - "127.0.0.1:8080:80"
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: lab_mqtt
+    network_mode: "service:victim"
+    command: mosquitto -c /mosquitto-no-auth.conf
+
+  sensor:
+    image: jasonish/suricata:latest
+    container_name: lab_suricata
+    network_mode: "service:victim"
+    cap_add: [NET_ADMIN, NET_RAW, SYS_NICE]
+    command: -i eth0
+    volumes:
+      - ./logs:/var/log/suricata
+      - suricata_lib:/var/lib/suricata
+
+  capture:
+    image: nicolaka/netshoot
+    container_name: lab_capture
+    network_mode: "service:victim"
+    cap_add: [NET_ADMIN, NET_RAW]
+    command: tcpdump -i eth0 -U -w /pcaps/lab.pcap
+    volumes:
+      - ./pcaps:/pcaps
+
+  attacker:
+    build:
+      context: .
+      dockerfile: attacker.Dockerfile
+    container_name: lab_attacker
+    networks: [labnet]
+    cap_add: [NET_ADMIN, NET_RAW]
+    command: sleep infinity
+    volumes:
+      - ./scenarios.sh:/scenarios.sh:ro
+      - ./shared:/shared
+
+networks:
+  labnet:
+
+volumes:
+  suricata_lib:

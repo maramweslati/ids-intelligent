@@ -9,7 +9,7 @@ services:
       - "8501:8501"
     volumes:
       - .:/workspace
-      - C:/Users/LENOVO/Downloads/CSV:/workspace/data/CICIoT2023:ro
+      - ./data_csv:/workspace/data/CICIoT2023:ro
     working_dir: /workspace
     environment:
       PYTHONUNBUFFERED: "1"
